@@ -1,4 +1,4 @@
-asgiref==3.13.0
+asgiref==3.14.0
 astroid==4.3.4
 build==1.6.1
 click==8.5.1
