@@ -33,6 +33,14 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-    - run: mv docker-compose.ci.yml docker-compose.yml
+    - name: Prepare docker-compose file for manage.py check
+      run: mv docker-compose.check.yml docker-compose.yml
 
-    - run: docker compose up --build --exit-code-from web --abort-on-container-exit
+    - name: Run manage.py check
+      run: docker compose up --build --exit-code-from web --abort-on-container-exit
+
+    - name: Prepare docker-compose file for manage.py test
+      run: mv docker-compose.ci.yml docker-compose.yml
+
+    - name: Run manage.py test
+      run: docker compose up --build --exit-code-from web --abort-on-container-exit
