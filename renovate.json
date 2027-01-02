@@ -28,5 +28,15 @@
       "username": "{{ secrets.MEND_DHI_USERNAME }}",
       "password": "{{ secrets.MEND_DHI_PASSWORD }}"
     }
-  ]
+  ],
+  "packageRules": [
+    {
+      "description": "Schedule Docker Python image updates weekly",
+      "matchManagers": ["dockerfile"],
+      "matchDatasources": ["docker", "dhi.io"],
+      "matchPackageNames": ["python"],
+      "matchCurrentValue": "3.15.*-debian13-sfw-dev",
+      "schedule": ["* 0-3 * * 1"],
+      "updateNotScheduled": false
+    }
 }
